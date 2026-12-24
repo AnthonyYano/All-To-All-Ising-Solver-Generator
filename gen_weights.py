@@ -96,13 +96,72 @@ def gen_weights(problem):
 
     return weights
 
-
 def print_max_min(weights):
     """Print max and min weights necessary to solve the problem"""
     max_i, max_j = np.unravel_index(weights.argmax(), weights.shape)
     print(f"Max weight ({max_i}, {max_j}): {weights[max_i, max_j]}")
     min_i, min_j = np.unravel_index(weights.argmin(), weights.shape)
     print(f"Min weight ({min_i}, {min_j}): {weights[min_i, min_j]}")
+
+def distribute_weights(weights, num_tgs):
+    """Distribute weight across the diagonal of the weights array for
+    grid shaped, mirrored solvers, ie: any pair of oscillators has two
+    couplings. Each pos/neg unit of weight requires a pos/neg transmission 
+    gate, so abs(weight) <= number of pos/neg transmission gates.
+    
+    Parameters
+    ----------
+    weights : numpy.ndarray
+        Triangular array storing coupling weights.
+    num_tgs : int
+        The number of positive/negative transmissions gates, if
+        num_tgs = 4, there are 4 positive and 4 negative transmission
+        gates per coupling, thus the maximum abs(weight) for a single
+        positive or negative coupling is 4.
+    
+    Returns
+    -------
+    numpy.ndarray
+        Array with weights distributed within transmission gate limits
+        per coupling.
+    """
+
+    
+    wt_warning = True
+    
+    warning_msg = (
+    f"Insufficient weight resolution: |weight| > {(2*num_tgs)}"
+    "Weights have been truncated to allow solving, but solving"
+    "accuracy may be reduced."
+    )
+
+    for i in range(len(weights)):
+        for j in range(i):
+            # If a coupling has insufficient transmission gates to impliment the weight,
+            # the remaining weight is sent to the equivalent coupling across the diagonal
+            if (weights[i, j] < -num_tgs):
+                weights[j, i] = weights[i, j] + num_tgs
+                weights[i, j] = -num_tgs
+                if weights[j, i] < -num_tgs:
+                    # If the other coupling also does not have sufficient transmission
+                    # gates, the weight is truncated to what the coupling can accomodate
+                    weights[j, i] = -num_tgs
+                    if wt_warning:
+                        print(warning_msg)
+                        wt_warning = False
+
+    for i in range(len(weights)):
+        for j in range(i):
+            if (weights[i, j] > num_tgs):
+                weights[j, i] = weights[i, j] - num_tgs
+                weights[i, j] = num_tgs
+                if weights[j, i] > num_tgs:
+                    weights[j, i] = num_tgs
+                    if wt_warning:
+                        print(warning_msg)
+                        wt_warning = False
+    
+    return weights
 
 
 if __name__ == "__main__":
