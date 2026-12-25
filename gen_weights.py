@@ -8,7 +8,7 @@ resolution of the solver.
 
 import numpy as np
 import sys
-
+from math import floor, ceil
 
 def gen_weights(problem):
     """
@@ -122,11 +122,9 @@ def distribute_weights(weights, num_tgs):
     Returns
     -------
     numpy.ndarray
-        Array with weights distributed within transmission gate limits
-        per coupling.
+        Array with weights distributed within transmission gate limits.
     """
 
-    
     wt_warning = True
     
     warning_msg = (
@@ -134,33 +132,24 @@ def distribute_weights(weights, num_tgs):
     "Weights have been truncated to allow solving, but solving"
     "accuracy may be reduced."
     )
-
-    for i in range(len(weights)):
-        for j in range(i):
-            # If a coupling has insufficient transmission gates to impliment the weight,
-            # the remaining weight is sent to the equivalent coupling across the diagonal
-            if (weights[i, j] < -num_tgs):
-                weights[j, i] = weights[i, j] + num_tgs
-                weights[i, j] = -num_tgs
-                if weights[j, i] < -num_tgs:
-                    # If the other coupling also does not have sufficient transmission
-                    # gates, the weight is truncated to what the coupling can accomodate
-                    weights[j, i] = -num_tgs
-                    if wt_warning:
-                        print(warning_msg)
-                        wt_warning = False
-
-    for i in range(len(weights)):
-        for j in range(i):
-            if (weights[i, j] > num_tgs):
-                weights[j, i] = weights[i, j] - num_tgs
-                weights[i, j] = num_tgs
-                if weights[j, i] > num_tgs:
-                    weights[j, i] = num_tgs
-                    if wt_warning:
-                        print(warning_msg)
-                        wt_warning = False
     
+    for i in range(len(weights)):
+        for j in range(i):
+            if abs(weights[i, j]) > 2*num_tgs:
+                # Insufficient weight resolution handling
+                if weights[i, j] > 0:
+                    weights[i, j] = weights[j, i] = num_tgs
+                else:
+                    weights[i, j] = weights[j, i] = -num_tgs
+                
+                if wt_warning:
+                    print(warning_msg)
+                    wt_warning = False
+
+            else:
+                weights[j, i] = int(floor(weights[i, j]/2))
+                weights[i, j] = int(ceil(weights[i, j]/2))
+            
     return weights
 
 
