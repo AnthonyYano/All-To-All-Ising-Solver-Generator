@@ -75,3 +75,11 @@ def h_out(i, j, NODES):
     else:
         # Left of junct
         return f"net_J{i-1}_{j}_J{i}_{j}"
+    
+def get_nets(i, j, NODES):
+    return (
+        v_in(i, j, NODES),
+        v_out(i, j, NODES),
+        h_in(i, j, NODES),
+        h_out(i, j, NODES)
+    )
