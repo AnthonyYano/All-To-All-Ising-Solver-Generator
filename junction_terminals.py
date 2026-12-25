@@ -9,13 +9,13 @@ edges so the wire can connect to the coupling on the
 opposite edge.
 """
 
-def v_in(i, j, NODES):
+def v_in(i, j, nodes):
     if j == 0:
         # Bottom edge
-        if i == NODES-1:
-            return f"node_{NODES-1}"
+        if i == nodes-1:
+            return f"node_{nodes-1}"
         else:
-            return f"net_J{i}_0_J{i}_{NODES-1}"
+            return f"net_J{i}_0_J{i}_{nodes-1}"
 
     elif i == j-1:
         # Above node
@@ -25,13 +25,13 @@ def v_in(i, j, NODES):
         # Above junct
         return f"net_J{i}_{j}_J{i}_{j-1}"
 
-def v_out(i, j, NODES):
-    if j == NODES-1:
+def v_out(i, j, nodes):
+    if j == nodes-1:
         # Top edge
         if i == 0:
             return f"nand_v0"
         else:
-            return f"net_J{i}_0_J{i}_{NODES-1}"
+            return f"net_J{i}_0_J{i}_{nodes-1}"
 
     elif i == j+1:
         # Below node
@@ -44,13 +44,13 @@ def v_out(i, j, NODES):
 
 # Horizontal input/output
 
-def h_in(i, j, NODES):
-    if i == NODES-1:
+def h_in(i, j, nodes):
+    if i == nodes-1:
         # Left edge
         if j == 0:
             return f"node_0"
         else:
-            return f"net_J{NODES-1}_{j}_J0_{j}"
+            return f"net_J{nodes-1}_{j}_J0_{j}"
 
     elif j == i+1:
         # Right of node
@@ -60,13 +60,13 @@ def h_in(i, j, NODES):
         # Right of junct
         return f"net_J{i}_{j}_J{i+1}_{j}"
 
-def h_out(i, j, NODES):
+def h_out(i, j, nodes):
     if i == 0:
         # Right edge
-        if j == NODES-1:
-            return f"nand_h{NODES-1}"
+        if j == nodes-1:
+            return f"nand_h{nodes-1}"
         else:
-            return f"net_J{NODES-1}_{j}_J0_{j}"
+            return f"net_J{nodes-1}_{j}_J0_{j}"
 
     elif j == i-1:
         # Left of node
@@ -76,10 +76,10 @@ def h_out(i, j, NODES):
         # Left of junct
         return f"net_J{i-1}_{j}_J{i}_{j}"
     
-def get_nets(i, j, NODES):
+def get_nets(i, j, nodes):
     return (
-        v_in(i, j, NODES),
-        v_out(i, j, NODES),
-        h_in(i, j, NODES),
-        h_out(i, j, NODES)
+        v_in(i, j, nodes),
+        v_out(i, j, nodes),
+        h_in(i, j, nodes),
+        h_out(i, j, nodes)
     )
