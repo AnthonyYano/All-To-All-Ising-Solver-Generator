@@ -49,11 +49,12 @@ def gen_weights(problem):
 
         # One node per clause, per variable, and one for field
         nodes = int(header[2]) + int(header[3]) + 1
-        variables = int(header[2])
+        num_variables = int(header[2])
 
-        # J is the node the clause represents, clauses are numbered
-        # only after variables
-        j = variables
+        # j is the node representing the clause, j starts equal to
+        # num_variables because j < num_variables are nodes representing
+        # variables and the field node
+        j = num_variables
         var_data = np.zeros((3,3), dtype=int)
         weights = np.zeros((nodes, nodes), dtype=int)
 
