@@ -61,7 +61,11 @@ def gen_weights(problem):
         for line in prblm:
             j += 1
 
-            varlist = list(map(int, line.split()))
+            try:
+                varlist = list(map(int, line.split()))
+            except:
+                break
+
             for i in range(3):
                 var_data[i, 0] = varlist[i]
 
@@ -160,8 +164,8 @@ if __name__ == "__main__":
         sys.exit()
               
     weights = gen_weights(sys.argv[1])
+    print_max_min(weights)
     np.savetxt("weights.csv", weights, delimiter=",", fmt="%d")
 
-    print_max_min(weights)
 
 
