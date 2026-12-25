@@ -1,4 +1,13 @@
-# Vertical input/output
+"""
+Generate wires between couplings
+
+This module contains functions to determine the
+connections at each of the 4 terminals on a coupling.
+The functions detect whether the coupling is adjacent
+to a shorted point of a node and detects adjacent
+edges so the wire can connect to the coupling on the
+opposite edge.
+"""
 
 def v_in(i, j, NODES):
     if j == 0:

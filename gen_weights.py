@@ -166,6 +166,3 @@ if __name__ == "__main__":
     weights = gen_weights(sys.argv[1])
     print_max_min(weights)
     np.savetxt("weights.csv", weights, delimiter=",", fmt="%d")
-
-
-
