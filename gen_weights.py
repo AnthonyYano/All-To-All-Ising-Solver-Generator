@@ -133,9 +133,9 @@ def distribute_weights(weights, num_tgs):
 
     wt_warning = True
     warning_msg = (
-    f"Insufficient weight resolution: |weight| > {(2*num_tgs)}"
-    "Weights have been truncated to allow solving, but solving"
-    "accuracy may be reduced."
+    f"\nWarning: Insufficient weight resolution: |weight| > {(2*num_tgs)}\n"
+    "Weights have been truncated to allow solving, but solving\n"
+    "accuracy may be reduced.\n"
     )
     
     for i in range(len(weights)):
