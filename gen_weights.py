@@ -97,7 +97,8 @@ def gen_weights(problem):
     return weights
 
 def print_max_min(weights):
-    """Print max and min weights necessary to solve the problem"""
+    """Print max and min weights necessary to solve the problem,
+    weights must not yet be distributed"""
     max_i, max_j = np.unravel_index(weights.argmax(), weights.shape)
     print(f"Max weight ({max_i}, {max_j}): {weights[max_i, max_j]}")
     min_i, min_j = np.unravel_index(weights.argmin(), weights.shape)
@@ -126,7 +127,6 @@ def distribute_weights(weights, num_tgs):
     """
 
     wt_warning = True
-    
     warning_msg = (
     f"Insufficient weight resolution: |weight| > {(2*num_tgs)}"
     "Weights have been truncated to allow solving, but solving"
