@@ -9,6 +9,7 @@ edges so the wire can connect to the coupling on the
 opposite edge.
 """
 
+# Vertical input
 def v_in(i, j, nodes):
     if j == 0:
         # Bottom edge
@@ -22,9 +23,10 @@ def v_in(i, j, nodes):
         return f"node_{i}"
 
     else:
-        # Above junct
+        # Above coupling
         return f"net_J{i}_{j}_J{i}_{j-1}"
 
+# Vertical output
 def v_out(i, j, nodes):
     if j == nodes-1:
         # Top edge
@@ -38,12 +40,11 @@ def v_out(i, j, nodes):
         return f"nand_v{i}"
 
     else:
-        # Below junct
+        # Below coupling
         return f"net_J{i}_{j+1}_J{i}_{j}"
 
 
-# Horizontal input/output
-
+# Horizontal input
 def h_in(i, j, nodes):
     if i == nodes-1:
         # Left edge
@@ -57,9 +58,10 @@ def h_in(i, j, nodes):
         return f"node_{j}"
 
     else:
-        # Right of junct
+        # Right of coupling
         return f"net_J{i}_{j}_J{i+1}_{j}"
 
+# Horizontal output
 def h_out(i, j, nodes):
     if i == 0:
         # Right edge
@@ -73,7 +75,7 @@ def h_out(i, j, nodes):
         return f"nand_h{j}"
 
     else:
-        # Left of junct
+        # Left of coupling
         return f"net_J{i-1}_{j}_J{i}_{j}"
     
 def get_nets(i, j, nodes):
