@@ -2,6 +2,7 @@ from gen_weights import gen_weights, print_max_min, distribute_weights
 from coupling_terminals import get_nets
 import datetime
 import argparse
+from pathlib import Path
 
 def parse_arguments():
     parser = argparse.ArgumentParser(
@@ -16,18 +17,19 @@ def parse_arguments():
         formatter_class=argparse.RawDescriptionHelpFormatter
     )
     parser.add_argument(
-        "filename",
+        "filepath",
         help="Path to DIMACS problem file"
     )
     parser.add_argument(
-        "shil_option",
+        "shil_opt",
         choices=["noshil", "shil1", "shil2", "shil3"],
         help = "Subharmonic Injection Locking (SHIL) mode"
     )
     return parser.parse_args()
 
 args = parse_arguments()
-with open(args[1], "w") as f:
+netlist = "ata_netlist_" + Path(args.filepath).stem + ".scs"
+with open(netlist, "w") as f:
     now = datetime.datetime.now()
     f.write(
         f"// Netlist Generated on: {now.strftime('%b  %d %H:%M:%S %Y')}\n"
