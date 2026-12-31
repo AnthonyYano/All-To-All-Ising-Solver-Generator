@@ -2,10 +2,8 @@ def gen_coupling(inverter, transmission_gt, num_tgs):
     with open("models/coupling.scs", "w") as f:
         f.write("// Coupling definition\n")
         f.write("subckt ata_coupling Vin Vout Hin Hout")
-        for i in range(1, num_tgs + 1):
-            f.write(f" N{i}")
-        for i in range(1, num_tgs + 1):
-            f.write(f" P{i}")
+        for i in range(num_tgs):
+            f.write(f" N{i+1} P{i+1}")
         f.write("\n")
 
         inputs = [0, 0]
@@ -33,15 +31,14 @@ def gen_coupling(inverter, transmission_gt, num_tgs):
                     if j:
                         v_out = f"net{i}_{direction[j]} "
                 f.write(f"VDD! VSS!) {inverter}\n")
-
-
-
-
             
-        
-
-
-
-
-        
-
+            # Transmission Gates
+            for j in range(2):
+                f.write(f"  TG_{tg_polarity[j]}{i} (")
+                if not(j):
+                    # Positive Transmission Gates
+                    f.write(f"{inputs[0]} {inputs[1]} N{i+1}) {transmission_gt}\n")
+                else:
+                    # Negative Transmission Gates
+                    f.write(f"{inputs[0]} {v_out} P{i+1}) {transmission_gt}\n")
+        f.write("ends ata_coupling\n")
